@@ -1,0 +1,32 @@
+---
+interface Props {
+  insight: string;
+  confidence?: number;
+  type?: 'recommendation' | 'prediction' | 'alert';
+}
+
+const { insight, confidence = 95, type = 'recommendation' } = Astro.props;
+
+const typeConfig = {
+  recommendation: { icon: '💡', color: 'from-blue-500/10 to-blue-600/10', border: 'border-blue-200' },
+  prediction: { icon: '🔮', color: 'from-purple-500/10 to-purple-600/10', border: 'border-purple-200' },
+  alert: { icon: '⚠️', color: 'from-orange-500/10 to-orange-600/10', border: 'border-orange-200' }
+};
+
+const config = typeConfig[type];
+---
+
+<div class={`p-4 rounded-xl bg-gradient-to-r ${config.color} ${config.border} border animate-on-scroll float-animation`}>
+  <div class="flex items-start gap-3">
+    <span class="text-lg">{config.icon}</span>
+    <div class="flex-1">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="ai-indicator">AI Insight</span>
+        <span class="text-xs text-neutral-500">
+          {confidence}% confidence
+        </span>
+      </div>
+      <p class="text-sm text-neutral-700 leading-relaxed">{insight}</p>
+    </div>
+  </div>
+</div>

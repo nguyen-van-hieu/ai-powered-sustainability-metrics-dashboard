@@ -1,0 +1,25 @@
+---
+interface Props {
+  status?: 'active' | 'updating' | 'offline';
+  lastUpdate?: string;
+}
+
+const { status = 'active', lastUpdate = 'Just now' } = Astro.props;
+
+const statusConfig = {
+  active: { color: 'bg-green-500', text: 'Live', textColor: 'text-green-700' },
+  updating: { color: 'bg-yellow-500', text: 'Updating', textColor: 'text-yellow-700' },
+  offline: { color: 'bg-red-500', text: 'Offline', textColor: 'text-red-700' }
+};
+
+const config = statusConfig[status];
+---
+
+<div class="flex items-center gap-2 text-xs">
+  <div class="flex items-center gap-1">
+    <div class={`w-2 h-2 rounded-full ${config.color} pulse-dot`}></div>
+    <span class={`font-medium ${config.textColor}`}>{config.text}</span>
+  </div>
+  <span class="text-neutral-500">•</span>
+  <span class="text-neutral-600">Updated {lastUpdate}</span>
+</div>
